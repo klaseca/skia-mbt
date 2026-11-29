@@ -13,7 +13,7 @@ keywords = [ "skia", "graphics", "ffi" ]
 description = "MoonBit bindings for Skia"
 
 import {
-  "klaseca/skia-sys@0.4.1",
+  "klaseca/skia-sys@0.5.0",
 }
 
 preferred_target = "native"
