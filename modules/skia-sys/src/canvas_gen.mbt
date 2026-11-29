@@ -243,7 +243,7 @@ pub fn canvas_draw_drawable(ccanvas : Canvas, cdrawable : Drawable, cmatrix : Ma
 pub extern "c" fn canvas_new_from_bitmap(bitmap : Bitmap) -> Canvas = "moonbit_skia_canvas_new_from_bitmap"
 
 ///|
-#borrow(cinfo, pixels)
+#borrow(cinfo, pixels, props)
 extern "c" fn canvas_new_from_raster_ffi(cinfo : Bytes, cinfo_offset : Int32, pixels : Bytes, rowBytes : UInt64, props : Surfaceprops) -> Canvas = "moonbit_skia_canvas_new_from_raster_ffi"
 
 ///|

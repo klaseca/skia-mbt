@@ -44,6 +44,83 @@ explicitly, with the native OpenGL context current on the creating thread;
 dispose surfaces before the Skia context, then destroy the native context.
 `GlSurface.read_pixels()` is for screenshots and validation, not presentation.
 
+## Offscreen surfaces
+
+Use `Surface(width~, height~)` for a BGRA8 premultiplied CPU surface. For another
+format, pass an `ImageInfo` to `Surface::raster`. Color and alpha constants come
+from `klaseca/skia-sys`, imported here as `@sys`:
+
+```mbt check
+///|
+test "compose an RGB565 layer on a BGRA8 image" {
+  let layer = @skia.Surface::raster(
+    @skia.ImageInfo(
+      width=64,
+      height=48,
+      color_type=@sys.RGB_565_SK_COLORTYPE,
+      alpha_type=@sys.OPAQUE_SK_ALPHATYPE,
+    ),
+  )
+  defer layer.dispose()
+  layer.canvas().clear(@skia.Color(a=255, r=80, g=120, b=200))
+  let output = @skia.Surface(width=128, height=96)
+  defer output.dispose()
+  output.canvas().clear(@skia.Color(a=0, r=0, g=0, b=0))
+  let paint = @skia.Paint()
+  defer paint.dispose()
+  layer.draw(output.canvas(), paint, x=16.0, y=12.0)
+  let pixels = output.read_pixels()
+  assert_eq(pixels.data[0:4], b"\x00\x00\x00\x00")
+  assert_eq(pixels.data[(12 * 128 + 16) * 4 + 3], b'\xff')
+}
+```
+
+`Surface::raster(info, row_bytes?, properties?)` allocates CPU storage. A zero
+`row_bytes` lets Skia choose the minimum stride for the requested format.
+`properties` accepts a `skia-sys.Surfaceprops`; the native surface copies its
+flags and pixel geometry, so the supplied properties can be disposed afterwards.
+
+`GlContext::render_target` and `D3d12Context::render_target` allocate GPU storage
+without first wrapping a window framebuffer. They accept `ImageInfo` and optional
+`samples`, `origin`, `budgeted`, `mipmapped` and `properties`. For example, with an
+already initialized GPU context:
+
+```mbt nocheck
+let layer = context.render_target(
+  @skia.ImageInfo(width=512, height=512, color_type=@sys.RGBA_F16_SK_COLORTYPE),
+  samples=4,
+  origin=@sys.TOP_LEFT_GR_SURFACE_ORIGIN,
+  budgeted=false,
+)
+defer layer.dispose()
+```
+
+Unsupported formats or allocation options raise an error. GPU allocation does
+not silently switch to CPU. GPU surfaces must be disposed before their graphics
+context; OpenGL also requires that native context to be current.
+
+Both `Surface` and `GlSurface` provide `make_surface(width~, height~)`. The new
+surface has independent pixels and inherits the source's format, alpha, color
+space, surface properties and backend. GPU sample count, origin, budgeting and
+mipmap choices are inherited. Use `make_surface_with_info(info)` to select a new
+size or format while preserving the backend and its options. Raster row padding
+is not inherited; Skia chooses the new surface's stride.
+
+`surface.draw(canvas, paint, x?, y?, sampling?)` draws on another canvas, following
+its transform and clip. `sampling` accepts `skia-sys.SamplingOptions` for nearest,
+linear or cubic filtering. GPU-to-GPU drawing within a context needs no CPU
+readback. These operations support editor layers, image composition and reusable
+graphics independently of a UI framework.
+
+`ImageInfo.color_space` accepts a borrowed `skia-sys.Colorspace`. Those low-level
+handles are managed explicitly with `colorspace_ref`/`colorspace_unref`. Keep the
+pointer valid whenever its ImageInfo is used; each created native surface retains
+its own reference. `surface.read_pixels()` converts any supported surface format
+to a tightly packed BGRA8 premultiplied `PixelBuffer`. `Surface::row_bytes()`
+describes this readback layout, not native CPU row padding or GPU texture pitch.
+
+## Resource lifetime
+
 Raster surfaces, paints, fonts and other owned handles have native finalizers.
 Call `dispose()` when deterministic
 release matters and do not use a resource after disposing it.

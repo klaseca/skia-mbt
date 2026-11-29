@@ -37,7 +37,16 @@ pub fn D3d12Context::surface(
     height,
   )
   guard !surface.is_null() else { raise SurfaceCreateFailed(width~, height~) }
-  { raw: surface, width, height, }
+  {
+    raw: surface,
+    info: ImageInfo(width~, height~, color_type=@sys.RGBA_8888_SK_COLORTYPE),
+    gpu: Some({
+      samples: 1,
+      origin: @sys.TOP_LEFT_GR_SURFACE_ORIGIN,
+      budgeted: false,
+      mipmapped: false,
+    }),
+  }
 }
 
 ///|

@@ -4,7 +4,7 @@
 pub extern "c" fn surface_new_null(width : Int32, height : Int32) -> Surface = "moonbit_skia_surface_new_null"
 
 ///|
-#borrow(arg0)
+#borrow(arg0, arg2)
 extern "c" fn surface_new_raster_ffi(arg0 : Bytes, arg0_offset : Int32, rowBytes : UInt64, arg2 : Surfaceprops) -> Surface = "moonbit_skia_surface_new_raster_ffi"
 
 ///|
@@ -13,14 +13,15 @@ pub fn surface_new_raster(arg0 : Imageinfo, rowBytes : UInt64, arg2 : Surfacepro
 }
 
 ///|
+#borrow(props)
 pub extern "c" fn surface_new_backend_texture(context : GrRecordingContext, texture : GrBackendtexture, origin : Int32, samples : Int32, colorType : Int32, colorspace : Colorspace, props : Surfaceprops) -> Surface = "moonbit_skia_surface_new_backend_texture"
 
 ///|
-#borrow(target)
+#borrow(target, props)
 pub extern "c" fn surface_new_backend_render_target(context : GrRecordingContext, target : GrBackendrendertarget, origin : Int32, colorType : Int32, colorspace : Colorspace, props : Surfaceprops) -> Surface = "moonbit_skia_surface_new_backend_render_target"
 
 ///|
-#borrow(cinfo)
+#borrow(cinfo, props)
 extern "c" fn surface_new_render_target_ffi(context : GrRecordingContext, budgeted : Bool, cinfo : Bytes, cinfo_offset : Int32, sampleCount : Int32, origin : Int32, props : Surfaceprops, shouldCreateWithMips : Bool) -> Surface = "moonbit_skia_surface_new_render_target_ffi"
 
 ///|
@@ -87,10 +88,13 @@ pub extern "c" fn surface_get_recording_context(surface : Surface) -> GrRecordin
 pub extern "c" fn surfaceprops_new(flags : UInt32, geometry : Int32) -> Surfaceprops = "moonbit_skia_surfaceprops_new"
 
 ///|
+#borrow(props)
 pub extern "c" fn surfaceprops_delete(props : Surfaceprops) = "moonbit_skia_surfaceprops_delete"
 
 ///|
+#borrow(props)
 pub extern "c" fn surfaceprops_get_flags(props : Surfaceprops) -> UInt32 = "moonbit_skia_surfaceprops_get_flags"
 
 ///|
+#borrow(props)
 pub extern "c" fn surfaceprops_get_pixel_geometry(props : Surfaceprops) -> Int32 = "moonbit_skia_surfaceprops_get_pixel_geometry"

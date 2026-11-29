@@ -40,7 +40,7 @@ pub extern "c" fn image_new_from_encoded(cdata : Data) -> Image = "moonbit_skia_
 pub extern "c" fn image_new_from_adopted_texture(context : GrRecordingContext, texture : GrBackendtexture, origin : Int32, colorType : Int32, alpha : Int32, colorSpace : Colorspace) -> Image = "moonbit_skia_image_new_from_adopted_texture"
 
 ///|
-#borrow(dimensions, cmatrix, paint)
+#borrow(dimensions, cmatrix, paint, props)
 extern "c" fn image_new_from_picture_ffi(picture : Picture, dimensions : Bytes, dimensions_offset : Int32, cmatrix : Bytes, cmatrix_offset : Int32, paint : Paint, useFloatingPointBitDepth : Bool, colorSpace : Colorspace, props : Surfaceprops) -> Image = "moonbit_skia_image_new_from_picture_ffi"
 
 ///|

@@ -102,13 +102,19 @@ pub fn GlContext::surface(
     target,
     @sys.BOTTOM_LEFT_GR_SURFACE_ORIGIN,
     @sys.RGBA_8888_SK_COLORTYPE,
-    gl_null_colorspace(@sys.Pointer::null()),
+    null_color_space(@sys.Pointer::null()),
     props,
   )
   if raw.is_null() {
     raise SurfaceCreateFailed(width~, height~)
   }
-  { raw, target, context: self, width, height, }
+  {
+    raw,
+    target,
+    context: self,
+    info: ImageInfo(width~, height~, color_type=@sys.RGBA_8888_SK_COLORTYPE),
+    samples,
+  }
 }
 
 ///|
@@ -117,13 +123,43 @@ pub struct GlSurface {
   priv raw : @sys.Surface
   priv target : @sys.GrBackendrendertarget
   priv context : GlContext
-  priv width : Int32
-  priv height : Int32
+  priv info : ImageInfo
+  priv samples : Int32
 }
 
 ///|
 pub fn GlSurface::canvas(self : Self) -> Canvas {
   Canvas::from_sys(@sys.surface_get_canvas(self.raw))
+}
+
+///|
+/// Create independent pixels on the same GPU, preserving format, color space,
+/// properties, sample count and origin. Dispose before the native context.
+pub fn GlSurface::make_surface(
+  self : Self,
+  width~ : Int32,
+  height~ : Int32,
+) -> Surface raise SkiaError {
+  self.make_surface_with_info(self.info.resized(width, height))
+}
+
+///|
+/// Use an explicit image format while preserving the framebuffer's GPU options
+/// and surface properties. Incompatible formats fail without a CPU fallback.
+pub fn GlSurface::make_surface_with_info(
+  self : Self,
+  info : ImageInfo,
+) -> Surface raise SkiaError {
+  make_compatible_surface(
+    self.raw,
+    Some({
+      samples: self.samples,
+      origin: @sys.BOTTOM_LEFT_GR_SURFACE_ORIGIN,
+      budgeted: false,
+      mipmapped: false,
+    }),
+    info,
+  )
 }
 
 ///|
@@ -137,10 +173,12 @@ pub fn GlSurface::dispose(self : Self) -> Unit {
 /// use this operation. The current OpenGL context must belong to this surface.
 pub fn GlSurface::read_pixels(self : Self) -> PixelBuffer raise SkiaError {
   self.context.flush()
-  let pixels = PixelBuffer(width=self.width, height=self.height)
+  let width = self.info.width
+  let height = self.info.height
+  let pixels = PixelBuffer(width~, height~)
   if !@sys.surface_read_pixels(
       self.raw,
-      @sys.imageinfo_bgra8888_premul(self.width, self.height),
+      @sys.imageinfo_bgra8888_premul(width, height),
       pixels.data,
       pixels.row_bytes.to_uint64(),
       0,
@@ -150,6 +188,3 @@ pub fn GlSurface::read_pixels(self : Self) -> PixelBuffer raise SkiaError {
   }
   pixels
 }
-
-///|
-fn gl_null_colorspace(pointer : @sys.Pointer) -> @sys.Colorspace = "%identity"

@@ -81,6 +81,8 @@ sk_path_t *moonbit_skia_path_ptr(void *self);
 
 void *moonbit_skia_surface_make_retained(sk_surface_t *ptr);
 
+sk_surfaceprops_t *moonbit_skia_surfaceprops_ptr(void *self);
+
 MOONBIT_FFI_EXPORT
 void moonbit_skia_canvas_clear(void * ccanvas, uint32_t color) {
   sk_canvas_clear(moonbit_skia_canvas_ptr(ccanvas), color);
@@ -287,8 +289,8 @@ void * moonbit_skia_canvas_new_from_bitmap(const sk_bitmap_t * bitmap) {
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_canvas_new_from_raster_ffi(moonbit_bytes_t cinfo, int32_t cinfo_offset, moonbit_bytes_t pixels, uint64_t rowBytes, const sk_surfaceprops_t * props) {
-  return moonbit_skia_canvas_make_owned(sk_canvas_new_from_raster(((const sk_imageinfo_t *)(cinfo + cinfo_offset)), ((void *)pixels), rowBytes, props));
+void * moonbit_skia_canvas_new_from_raster_ffi(moonbit_bytes_t cinfo, int32_t cinfo_offset, moonbit_bytes_t pixels, uint64_t rowBytes, void * props) {
+  return moonbit_skia_canvas_make_owned(sk_canvas_new_from_raster(((const sk_imageinfo_t *)(cinfo + cinfo_offset)), ((void *)pixels), rowBytes, moonbit_skia_surfaceprops_ptr(props)));
 }
 
 MOONBIT_FFI_EXPORT

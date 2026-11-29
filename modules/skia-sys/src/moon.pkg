@@ -1,6 +1,7 @@
 formatter(
   ignore: [
     "canvas_gen.mbt",
+    "colorspace_gen.mbt",
     "data_gen.mbt",
     "font_gen.mbt",
     "general_gen.mbt",
@@ -22,6 +23,7 @@ options(
   link: { "native": { "stub-cc-flags": "${build.SKIA_STUB_CC_FLAGS}" } },
   "native-stub": [
     "canvas_stub_gen.c",
+    "colorspace_stub_gen.c",
     "cstring_stub_gen.c",
     "data_stub_gen.c",
     "font_stub_gen.c",
@@ -41,3 +43,7 @@ options(
     "d3d12_support.c",
   ],
 )
+
+import {
+  "klaseca/skia-sys" @sys,
+} for "test"

@@ -3,6 +3,8 @@
 pub(all) suberror SkiaError {
   InvalidPixelBufferSize(width~ : Int32, height~ : Int32)
   InvalidSurfaceSize(width~ : Int32, height~ : Int32)
+  InvalidSurfaceSampleCount(samples~ : Int32)
+  InvalidSurfaceOrigin(origin~ : Int32)
   TypefaceCreateFailed
   FontCreateFailed
   GlInterfaceCreateFailed

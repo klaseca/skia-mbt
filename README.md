@@ -75,6 +75,16 @@ then destroy the native context and window. A framebuffer resize requires a new
 surface. `GlSurface.read_pixels()` is available for screenshots and validation;
 ordinary GPU presentation needs no readback.
 
+`ImageInfo` describes dimensions, pixel format, alpha and color space.
+`Surface.raster(info)` creates CPU storage; `GlContext.render_target(info, ...)`
+and `D3d12Context.render_target(info, ...)` create independent GPU targets, with
+sample count, origin, budgeting and mipmaps selected by the caller. These targets
+can be used for editor layers, image composition and cached graphics without a UI
+framework. A compatible `make_surface(width~, height~)` inherits the source's
+format and backend options; `make_surface_with_info(info)` selects another format.
+`surface.draw(canvas, paint, x?, y?, sampling?)` composites the result without CPU
+readback. See the [offscreen surface examples](modules/skia/README.mbt.md#offscreen-surfaces).
+
 Raster surfaces, paints, fonts and other owned handles have MoonBit finalizers.
 Use `dispose()` when
 deterministic native resource release matters:

@@ -37,15 +37,15 @@ pub fn Flattenable::is_null(self : Self) -> Bool {
 }
 
 ///|
-#external
 pub type Surfaceprops
 
 ///|
-pub fn Surfaceprops::to_pointer(self : Self) -> Pointer = "%identity"
+#borrow(resource)
+extern "c" fn surfaceprops_is_null(resource : Surfaceprops) -> Bool = "moonbit_skia_surfaceprops_is_null"
 
 ///|
 pub fn Surfaceprops::is_null(self : Self) -> Bool {
-  self.to_pointer().is_null()
+  surfaceprops_is_null(self)
 }
 
 ///|
@@ -2037,10 +2037,118 @@ pub fn SamplingOptions::f_mipmap(self : Self) -> Int32 {
 }
 
 ///|
+pub const UNKNOWN_SK_COLORTYPE : Int32 = 0
+
+///|
+pub const ALPHA_8_SK_COLORTYPE : Int32 = 1
+
+///|
+pub const RGB_565_SK_COLORTYPE : Int32 = 2
+
+///|
+pub const ARGB_4444_SK_COLORTYPE : Int32 = 3
+
+///|
 pub const RGBA_8888_SK_COLORTYPE : Int32 = 4
 
 ///|
+pub const RGB_888X_SK_COLORTYPE : Int32 = 5
+
+///|
 pub const BGRA_8888_SK_COLORTYPE : Int32 = 6
+
+///|
+pub const RGBA_1010102_SK_COLORTYPE : Int32 = 7
+
+///|
+pub const BGRA_1010102_SK_COLORTYPE : Int32 = 8
+
+///|
+pub const RGB_101010X_SK_COLORTYPE : Int32 = 9
+
+///|
+pub const BGR_101010X_SK_COLORTYPE : Int32 = 10
+
+///|
+pub const BGR_101010X_XR_SK_COLORTYPE : Int32 = 11
+
+///|
+pub const BGRA_10101010_XR_SK_COLORTYPE : Int32 = 12
+
+///|
+pub const RGBA_10X6_SK_COLORTYPE : Int32 = 13
+
+///|
+pub const GRAY_8_SK_COLORTYPE : Int32 = 14
+
+///|
+pub const RGBA_F16_NORM_SK_COLORTYPE : Int32 = 15
+
+///|
+pub const RGBA_F16_SK_COLORTYPE : Int32 = 16
+
+///|
+pub const RGB_F16F16F16X_SK_COLORTYPE : Int32 = 17
+
+///|
+pub const RGBA_F32_SK_COLORTYPE : Int32 = 18
+
+///|
+pub const R8G8_UNORM_SK_COLORTYPE : Int32 = 19
+
+///|
+pub const A16_FLOAT_SK_COLORTYPE : Int32 = 20
+
+///|
+pub const R16G16_FLOAT_SK_COLORTYPE : Int32 = 21
+
+///|
+pub const A16_UNORM_SK_COLORTYPE : Int32 = 22
+
+///|
+pub const R16_UNORM_SK_COLORTYPE : Int32 = 23
+
+///|
+pub const R16G16_UNORM_SK_COLORTYPE : Int32 = 24
+
+///|
+pub const R16G16B16A16_UNORM_SK_COLORTYPE : Int32 = 25
+
+///|
+pub const SRGBA_8888_SK_COLORTYPE : Int32 = 26
+
+///|
+pub const R8_UNORM_SK_COLORTYPE : Int32 = 27
+
+///|
+pub const UNKNOWN_SK_ALPHATYPE : Int32 = 0
+
+///|
+pub const OPAQUE_SK_ALPHATYPE : Int32 = 1
+
+///|
+pub const PREMUL_SK_ALPHATYPE : Int32 = 2
+
+///|
+pub const UNPREMUL_SK_ALPHATYPE : Int32 = 3
+
+///|
+pub const UNKNOWN_SK_PIXELGEOMETRY : Int32 = 0
+
+///|
+pub const RGB_H_SK_PIXELGEOMETRY : Int32 = 1
+
+///|
+pub const BGR_H_SK_PIXELGEOMETRY : Int32 = 2
+
+///|
+pub const RGB_V_SK_PIXELGEOMETRY : Int32 = 3
+
+///|
+pub const BGR_V_SK_PIXELGEOMETRY : Int32 = 4
+
+///|
+pub const NONE_SK_SURFACE_PROPS_FLAGS : Int32 = 0
 
 ///|
 pub const TOP_LEFT_GR_SURFACE_ORIGIN : Int32 = 0

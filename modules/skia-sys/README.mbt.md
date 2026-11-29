@@ -9,6 +9,16 @@ resources configured by the binding generator use finalizer-backed wrappers;
 value structs are represented by generated MoonBit values and matching C ABI
 helpers.
 
+`Surfaceprops` is an owned resource with a finalizer. `surface_get_props` returns
+a dependent view that retains the native surface; releasing that view does not
+delete the surface's embedded properties. This allows copying properties into a
+new surface even after the original MoonBit surface handle is disposed.
+
+`Colorspace` and ICC profile handles currently follow the C API's explicit
+ownership rules. Release color-space references with `colorspace_unref` and ICC
+profiles with `colorspace_icc_profile_delete`. Surface creation retains its own
+color-space reference; an `Imageinfo` value only borrows the pointer it contains.
+
 ## Native dependency
 
 The module requires compatible mono/skia C headers and a `libSkiaSharp`

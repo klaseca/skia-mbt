@@ -5,6 +5,70 @@
 #include <stdint.h>
 #include <stddef.h>
 
+typedef struct {
+  sk_surfaceprops_t *ptr;
+  int32_t owns_ptr;
+  void *native_owner;
+  void (*release_native_owner)(void *);
+} moonbit_skia_surfaceprops_resource_t;
+
+static void moonbit_skia_surfaceprops_release(void *ptr) {
+  if (ptr != NULL) sk_surfaceprops_delete((sk_surfaceprops_t *)ptr);
+}
+
+static void moonbit_skia_surfaceprops_finalize(void *self) {
+  moonbit_skia_surfaceprops_resource_t *resource = (moonbit_skia_surfaceprops_resource_t *)self;
+  if (resource == NULL) return;
+  if (resource->owns_ptr && resource->ptr != NULL) moonbit_skia_surfaceprops_release(resource->ptr);
+  resource->ptr = NULL;
+  resource->owns_ptr = 0;
+  if (resource->native_owner != NULL && resource->release_native_owner != NULL) {
+    resource->release_native_owner(resource->native_owner);
+  }
+  resource->native_owner = NULL;
+  resource->release_native_owner = NULL;
+}
+
+MOONBIT_FFI_EXPORT
+void moonbit_skia_surfaceprops_delete(void *self) {
+  moonbit_skia_surfaceprops_finalize(self);
+}
+
+sk_surfaceprops_t *moonbit_skia_surfaceprops_ptr(void *self) {
+  moonbit_skia_surfaceprops_resource_t *resource = (moonbit_skia_surfaceprops_resource_t *)self;
+  return resource == NULL ? NULL : resource->ptr;
+}
+
+static void *moonbit_skia_surfaceprops_make(sk_surfaceprops_t *ptr, int32_t owns_ptr) {
+  moonbit_skia_surfaceprops_resource_t *resource = (moonbit_skia_surfaceprops_resource_t *)moonbit_make_external_object(
+    moonbit_skia_surfaceprops_finalize, sizeof(moonbit_skia_surfaceprops_resource_t)
+  );
+  resource->ptr = ptr;
+  resource->owns_ptr = owns_ptr;
+  resource->native_owner = NULL;
+  resource->release_native_owner = NULL;
+  return resource;
+}
+
+void *moonbit_skia_surfaceprops_make_owned(sk_surfaceprops_t *ptr) {
+  return moonbit_skia_surfaceprops_make(ptr, 1);
+}
+
+void *moonbit_skia_surfaceprops_make_dependent(sk_surfaceprops_t *ptr, void *owner, void (*retain_owner)(void *), void (*release_owner)(void *)) {
+  moonbit_skia_surfaceprops_resource_t *resource = (moonbit_skia_surfaceprops_resource_t *)moonbit_skia_surfaceprops_make(ptr, 0);
+  if (ptr != NULL && owner != NULL) {
+    retain_owner(owner);
+    resource->native_owner = owner;
+    resource->release_native_owner = release_owner;
+  }
+  return resource;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t moonbit_skia_surfaceprops_is_null(void *self) {
+  return moonbit_skia_surfaceprops_ptr(self) == NULL;
+}
+
 void moonbit_skia_refcnt_safe_ref(sk_refcnt_t * refcnt);
 
 typedef struct {
@@ -85,23 +149,23 @@ void * moonbit_skia_surface_new_null(int32_t width, int32_t height) {
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_surface_new_raster_ffi(moonbit_bytes_t arg0, int32_t arg0_offset, uint64_t rowBytes, const sk_surfaceprops_t * arg2) {
-  return moonbit_skia_surface_make_owned(sk_surface_new_raster(((const sk_imageinfo_t *)(arg0 + arg0_offset)), rowBytes, arg2));
+void * moonbit_skia_surface_new_raster_ffi(moonbit_bytes_t arg0, int32_t arg0_offset, uint64_t rowBytes, void * arg2) {
+  return moonbit_skia_surface_make_owned(sk_surface_new_raster(((const sk_imageinfo_t *)(arg0 + arg0_offset)), rowBytes, moonbit_skia_surfaceprops_ptr(arg2)));
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_surface_new_backend_texture(gr_recording_context_t * context, const gr_backendtexture_t * texture, gr_surfaceorigin_t origin, int32_t samples, sk_colortype_t colorType, sk_colorspace_t * colorspace, const sk_surfaceprops_t * props) {
-  return moonbit_skia_surface_make_owned(sk_surface_new_backend_texture(context, texture, origin, samples, colorType, colorspace, props));
+void * moonbit_skia_surface_new_backend_texture(gr_recording_context_t * context, const gr_backendtexture_t * texture, gr_surfaceorigin_t origin, int32_t samples, sk_colortype_t colorType, sk_colorspace_t * colorspace, void * props) {
+  return moonbit_skia_surface_make_owned(sk_surface_new_backend_texture(context, texture, origin, samples, colorType, colorspace, moonbit_skia_surfaceprops_ptr(props)));
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_surface_new_backend_render_target(gr_recording_context_t * context, void * target, gr_surfaceorigin_t origin, sk_colortype_t colorType, sk_colorspace_t * colorspace, const sk_surfaceprops_t * props) {
-  return moonbit_skia_surface_make_owned(sk_surface_new_backend_render_target(context, moonbit_skia_grbackendrendertarget_ptr(target), origin, colorType, colorspace, props));
+void * moonbit_skia_surface_new_backend_render_target(gr_recording_context_t * context, void * target, gr_surfaceorigin_t origin, sk_colortype_t colorType, sk_colorspace_t * colorspace, void * props) {
+  return moonbit_skia_surface_make_owned(sk_surface_new_backend_render_target(context, moonbit_skia_grbackendrendertarget_ptr(target), origin, colorType, colorspace, moonbit_skia_surfaceprops_ptr(props)));
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_surface_new_render_target_ffi(gr_recording_context_t * context, int32_t budgeted, moonbit_bytes_t cinfo, int32_t cinfo_offset, int32_t sampleCount, gr_surfaceorigin_t origin, const sk_surfaceprops_t * props, int32_t shouldCreateWithMips) {
-  return moonbit_skia_surface_make_owned(sk_surface_new_render_target(context, budgeted, ((const sk_imageinfo_t *)(cinfo + cinfo_offset)), sampleCount, origin, props, shouldCreateWithMips));
+void * moonbit_skia_surface_new_render_target_ffi(gr_recording_context_t * context, int32_t budgeted, moonbit_bytes_t cinfo, int32_t cinfo_offset, int32_t sampleCount, gr_surfaceorigin_t origin, void * props, int32_t shouldCreateWithMips) {
+  return moonbit_skia_surface_make_owned(sk_surface_new_render_target(context, budgeted, ((const sk_imageinfo_t *)(cinfo + cinfo_offset)), sampleCount, origin, moonbit_skia_surfaceprops_ptr(props), shouldCreateWithMips));
 }
 
 MOONBIT_FFI_EXPORT
@@ -140,8 +204,8 @@ int32_t moonbit_skia_surface_read_pixels_ffi(void * surface, moonbit_bytes_t dst
 }
 
 MOONBIT_FFI_EXPORT
-const sk_surfaceprops_t * moonbit_skia_surface_get_props(void * surface) {
-  return sk_surface_get_props(moonbit_skia_surface_ptr(surface));
+void * moonbit_skia_surface_get_props(void * surface) {
+  return moonbit_skia_surfaceprops_make_dependent((sk_surfaceprops_t *)sk_surface_get_props(moonbit_skia_surface_ptr(surface)), moonbit_skia_surface_ptr(surface), moonbit_skia_surface_retain, moonbit_skia_surface_release);
 }
 
 MOONBIT_FFI_EXPORT
@@ -150,21 +214,16 @@ gr_recording_context_t * moonbit_skia_surface_get_recording_context(void * surfa
 }
 
 MOONBIT_FFI_EXPORT
-sk_surfaceprops_t * moonbit_skia_surfaceprops_new(uint32_t flags, sk_pixelgeometry_t geometry) {
-  return sk_surfaceprops_new(flags, geometry);
+void * moonbit_skia_surfaceprops_new(uint32_t flags, sk_pixelgeometry_t geometry) {
+  return moonbit_skia_surfaceprops_make_owned(sk_surfaceprops_new(flags, geometry));
 }
 
 MOONBIT_FFI_EXPORT
-void moonbit_skia_surfaceprops_delete(sk_surfaceprops_t * props) {
-  sk_surfaceprops_delete(props);
+uint32_t moonbit_skia_surfaceprops_get_flags(void * props) {
+  return sk_surfaceprops_get_flags(moonbit_skia_surfaceprops_ptr(props));
 }
 
 MOONBIT_FFI_EXPORT
-uint32_t moonbit_skia_surfaceprops_get_flags(sk_surfaceprops_t * props) {
-  return sk_surfaceprops_get_flags(props);
-}
-
-MOONBIT_FFI_EXPORT
-sk_pixelgeometry_t moonbit_skia_surfaceprops_get_pixel_geometry(sk_surfaceprops_t * props) {
-  return sk_surfaceprops_get_pixel_geometry(props);
+sk_pixelgeometry_t moonbit_skia_surfaceprops_get_pixel_geometry(void * props) {
+  return sk_surfaceprops_get_pixel_geometry(moonbit_skia_surfaceprops_ptr(props));
 }

@@ -4,6 +4,7 @@
 #include <include/c/sk_canvas.h>
 
 void *moonbit_skia_canvas_make_owned(sk_canvas_t *ptr);
+sk_surfaceprops_t *moonbit_skia_surfaceprops_ptr(void *resource);
 
 MOONBIT_FFI_EXPORT
 moonbit_bytes_t moonbit_skia_imageinfo_bgra8888_premul(
@@ -24,11 +25,11 @@ void *moonbit_skia_canvas_new_from_raster_pointer(
     int32_t info_offset,
     void *pixels,
     uint64_t row_bytes,
-    const sk_surfaceprops_t *props) {
+    void *props) {
   return moonbit_skia_canvas_make_owned(
       sk_canvas_new_from_raster(
           (const sk_imageinfo_t *)(info + info_offset),
           pixels,
           row_bytes,
-          props));
+          moonbit_skia_surfaceprops_ptr(props)));
 }

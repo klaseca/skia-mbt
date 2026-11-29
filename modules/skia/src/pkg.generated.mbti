@@ -13,6 +13,8 @@ import {
 pub(all) suberror SkiaError {
   InvalidPixelBufferSize(width~ : Int32, height~ : Int32)
   InvalidSurfaceSize(width~ : Int32, height~ : Int32)
+  InvalidSurfaceSampleCount(samples~ : Int32)
+  InvalidSurfaceOrigin(origin~ : Int32)
   TypefaceCreateFailed
   FontCreateFailed
   GlInterfaceCreateFailed
@@ -64,6 +66,7 @@ pub struct D3d12Context {
 pub fn D3d12Context::D3d12Context(adapter~ : @skia-sys.Pointer, device~ : @skia-sys.Pointer, queue~ : @skia-sys.Pointer) -> Self raise SkiaError
 pub fn D3d12Context::dispose(Self) -> Unit
 pub fn D3d12Context::flush_for_present(Self, Surface) -> Unit raise SkiaError
+pub fn D3d12Context::render_target(Self, ImageInfo, samples? : Int32, origin? : Int32, budgeted? : Bool, mipmapped? : Bool, properties? : @skia-sys.Surfaceprops) -> Surface raise SkiaError
 pub fn D3d12Context::surface(Self, @skia-sys.Pointer, width~ : Int32, height~ : Int32) -> Surface raise SkiaError
 pub fn D3d12Context::sync(Self) -> Unit raise SkiaError
 
@@ -89,6 +92,7 @@ pub fn GlContext::GlContext(loader? : (Bytes) -> FuncRef[() -> Unit]) -> Self ra
 pub fn GlContext::abandon(Self) -> Unit
 pub fn GlContext::dispose(Self) -> Unit
 pub fn GlContext::flush(Self) -> Unit raise SkiaError
+pub fn GlContext::render_target(Self, ImageInfo, samples? : Int32, origin? : Int32, budgeted? : Bool, mipmapped? : Bool, properties? : @skia-sys.Surfaceprops) -> Surface raise SkiaError
 pub fn GlContext::surface(Self, width~ : Int32, height~ : Int32, framebuffer? : UInt32, samples? : Int32, stencil_bits? : Int32) -> GlSurface raise SkiaError
 
 pub struct GlSurface {
@@ -96,7 +100,18 @@ pub struct GlSurface {
 }
 pub fn GlSurface::canvas(Self) -> Canvas
 pub fn GlSurface::dispose(Self) -> Unit
+pub fn GlSurface::make_surface(Self, width~ : Int32, height~ : Int32) -> Surface raise SkiaError
+pub fn GlSurface::make_surface_with_info(Self, ImageInfo) -> Surface raise SkiaError
 pub fn GlSurface::read_pixels(Self) -> PixelBuffer raise SkiaError
+
+pub struct ImageInfo {
+  width : Int32
+  height : Int32
+  color_type : Int32
+  alpha_type : Int32
+  color_space : @skia-sys.Colorspace?
+}
+pub fn ImageInfo::ImageInfo(width~ : Int32, height~ : Int32, color_type? : Int32, alpha_type? : Int32, color_space? : @skia-sys.Colorspace) -> Self
 
 pub struct Paint {
   // private fields
@@ -144,7 +159,11 @@ pub struct Surface {
 pub fn Surface::Surface(width~ : Int32, height~ : Int32) -> Self raise SkiaError
 pub fn Surface::canvas(Self) -> Canvas
 pub fn Surface::dispose(Self) -> Unit
+pub fn Surface::draw(Self, Canvas, Paint, x? : Float, y? : Float, sampling? : @skia-sys.SamplingOptions) -> Unit
 pub fn Surface::height(Self) -> Int32
+pub fn Surface::make_surface(Self, width~ : Int32, height~ : Int32) -> Self raise SkiaError
+pub fn Surface::make_surface_with_info(Self, ImageInfo) -> Self raise SkiaError
+pub fn Surface::raster(ImageInfo, row_bytes? : UInt64, properties? : @skia-sys.Surfaceprops) -> Self raise SkiaError
 pub fn Surface::read_pixels(Self) -> PixelBuffer raise SkiaError
 pub fn Surface::read_pixels_into(Self, PixelBuffer) -> Unit raise SkiaError
 pub fn Surface::row_bytes(Self) -> Int32

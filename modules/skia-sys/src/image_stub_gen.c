@@ -64,6 +64,8 @@ void *moonbit_skia_data_make_owned(sk_data_t *ptr);
 
 sk_paint_t *moonbit_skia_paint_ptr(void *self);
 
+sk_surfaceprops_t *moonbit_skia_surfaceprops_ptr(void *self);
+
 MOONBIT_FFI_EXPORT
 void moonbit_skia_image_ref(void * cimage) {
   sk_image_ref(moonbit_skia_image_ptr(cimage));
@@ -100,8 +102,8 @@ void * moonbit_skia_image_new_from_adopted_texture(gr_recording_context_t * cont
 }
 
 MOONBIT_FFI_EXPORT
-void * moonbit_skia_image_new_from_picture_ffi(sk_picture_t * picture, moonbit_bytes_t dimensions, int32_t dimensions_offset, moonbit_bytes_t cmatrix, int32_t cmatrix_offset, void * paint, int32_t useFloatingPointBitDepth, const sk_colorspace_t * colorSpace, const sk_surfaceprops_t * props) {
-  return moonbit_skia_image_make_owned(sk_image_new_from_picture(picture, ((const sk_isize_t *)(dimensions + dimensions_offset)), ((const sk_matrix_t *)(cmatrix + cmatrix_offset)), moonbit_skia_paint_ptr(paint), useFloatingPointBitDepth, colorSpace, props));
+void * moonbit_skia_image_new_from_picture_ffi(sk_picture_t * picture, moonbit_bytes_t dimensions, int32_t dimensions_offset, moonbit_bytes_t cmatrix, int32_t cmatrix_offset, void * paint, int32_t useFloatingPointBitDepth, const sk_colorspace_t * colorSpace, void * props) {
+  return moonbit_skia_image_make_owned(sk_image_new_from_picture(picture, ((const sk_isize_t *)(dimensions + dimensions_offset)), ((const sk_matrix_t *)(cmatrix + cmatrix_offset)), moonbit_skia_paint_ptr(paint), useFloatingPointBitDepth, colorSpace, moonbit_skia_surfaceprops_ptr(props)));
 }
 
 MOONBIT_FFI_EXPORT

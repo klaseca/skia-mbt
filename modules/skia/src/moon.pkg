@@ -1,5 +1,10 @@
 import {
+  "moonbitlang/core/int",
   "klaseca/skia-sys" @sys,
 }
 
 supported_targets = "native"
+
+import {
+  "klaseca/skia-sys" @sys,
+} for "test"

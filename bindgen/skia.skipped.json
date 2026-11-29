@@ -1,7 +1,112 @@
 {
-  "generated": 364,
-  "skipped": 49,
+  "generated": 382,
+  "skipped": 70,
   "functions": [
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_new_rgb",
+      "reason": "parameter transferFn has unsupported type const sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_is_numerical_transfer_fn",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_to_xyzd50",
+      "reason": "parameter toXYZD50 has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_srgb",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_2dot2",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_linear",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_rec2020",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_pq",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_named_hlg",
+      "reason": "parameter transferFn has unsupported type sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_eval",
+      "reason": "parameter transferFn has unsupported type const sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_transfer_fn_invert",
+      "reason": "parameter src has unsupported type const sk_colorspace_transfer_fn_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_primaries_to_xyzd50",
+      "reason": "parameter primaries has unsupported type const sk_colorspace_primaries_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_named_srgb",
+      "reason": "parameter xyz has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_named_adobe_rgb",
+      "reason": "parameter xyz has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_named_display_p3",
+      "reason": "parameter xyz has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_named_rec2020",
+      "reason": "parameter xyz has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_named_xyz",
+      "reason": "parameter xyz has unsupported type sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_invert",
+      "reason": "parameter src has unsupported type const sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_xyz_concat",
+      "reason": "parameter a has unsupported type const sk_colorspace_xyz_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_icc_profile_get_buffer",
+      "reason": "unsupported return type const uint8_t *"
+    },
+    {
+      "header": "sk_colorspace.h",
+      "name": "sk_colorspace_icc_profile_get_to_xyzd50",
+      "reason": "parameter toXYZD50 has unsupported type sk_colorspace_xyz_t *"
+    },
     {
       "header": "sk_data.h",
       "name": "sk_data_get_bytes",

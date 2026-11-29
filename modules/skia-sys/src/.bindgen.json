@@ -2,6 +2,8 @@
   "files": [
     "canvas_gen.mbt",
     "canvas_stub_gen.c",
+    "colorspace_gen.mbt",
+    "colorspace_stub_gen.c",
     "cstring_stub_gen.c",
     "data_gen.mbt",
     "data_stub_gen.c",
