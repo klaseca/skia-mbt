@@ -57,6 +57,10 @@ The native build hook requires Node.js. A missing or incompatible dependency is
 reported during the MoonBit prebuild step with the exact header or library path
 that was checked.
 
+The hook reads the build environment directly from environment variables.
+MoonBit supplies `MOON_HOST_OS` and `MOON_HOST_ARCH` to select the native library
+layout. These identify the host; cross-compilation is not currently supported.
+
 ## Using the high-level API
 
 `GlContext` wraps Skia Ganesh for a native OpenGL context created by the host

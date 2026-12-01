@@ -33,6 +33,11 @@ documents how to build it in the
 The native prebuild hook requires Node.js and reports the exact missing path
 before compilation starts.
 
+The hook reads the build environment directly from environment variables,
+including `MOON_HOST_OS` and `MOON_HOST_ARCH` supplied by MoonBit. These select
+the native library layout for the host, not a cross-compilation target. Compiler
+and linker configuration is emitted as JSON to standard output.
+
 On Windows, the matching `libSkiaSharp.dll` must be available through `PATH` at
 runtime. Linux and macOS builds use a runtime search path emitted by the native
 build hook.

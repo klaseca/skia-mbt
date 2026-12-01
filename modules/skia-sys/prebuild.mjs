@@ -6,15 +6,15 @@ import path from 'node:path'
 const packageName = 'klaseca/skia-sys'
 
 const platforms = {
-  win32: { name: 'windows', library: 'libSkiaSharp.lib' },
+  windows: { name: 'windows', library: 'libSkiaSharp.lib' },
   linux: { name: 'linux', library: 'libSkiaSharp.so' },
-  darwin: { name: 'macos', library: 'libSkiaSharp.dylib' },
+  macos: { name: 'macos', library: 'libSkiaSharp.dylib' },
 }
 
 const architectures = {
-  x64: 'x64',
-  arm64: 'arm64',
-  ia32: 'x86',
+  x86_64: 'x64',
+  aarch64: 'arm64',
+  x86: 'x86',
   arm: 'arm',
 }
 
@@ -28,12 +28,18 @@ function fail(message) {
   process.exit(1)
 }
 
-const platform = platforms[process.platform]
+const hostOs = process.env.MOON_HOST_OS
+const hostArch = process.env.MOON_HOST_ARCH
 
-const architecture = architectures[process.arch]
+if (!hostOs || !hostArch) {
+  fail('MOON_HOST_OS and MOON_HOST_ARCH are required; run the prebuild script through moon')
+}
+
+const platform = platforms[hostOs]
+const architecture = architectures[hostArch]
 
 if (!platform || !architecture) {
-  fail(`unsupported host ${process.platform}/${process.arch}`)
+  fail(`unsupported host ${hostOs}/${hostArch}`)
 }
 
 const configuredSkiaPath = process.env.SKIA_PATH
@@ -70,7 +76,7 @@ if (!fs.existsSync(libFile)) {
   )
 }
 
-const runtimeSearchFlag = process.platform === 'win32'
+const runtimeSearchFlag = hostOs === 'windows'
   ? ''
   : ` -Wl,-rpath,${toFlagPath(path.dirname(libFile))}`
 
