@@ -3,19 +3,20 @@
 [![Mooncakes Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmooncakes.io%2Fapi%2Fv0%2Fmanifest%2Fklaseca%2Fskia&query=version&prefix=v&label=skia&color=d08700)](https://mooncakes.io/docs/klaseca/skia)
 [![Mooncakes Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmooncakes.io%2Fapi%2Fv0%2Fmanifest%2Fklaseca%2Fskia-sys&query=version&prefix=v&label=skia-sys&color=d08700)](https://mooncakes.io/docs/klaseca/skia-sys)
 
-Native MoonBit bindings for the Skia C API. The repository contains two
-modules:
+This repository contains MoonBit bindings and native setup for the Skia C API.
 
 - `klaseca/skia` is the small, safe high-level API used by applications.
 - `klaseca/skia-sys` contains generated low-level bindings to Skia's C API.
+- `klaseca/skia-setup` prepares Skia in the application build directory.
 
-Both modules target the native backend.
+The bindings target the native backend.
 
 Use the MoonBit compiler version recorded in [`.moonbit-version`](.moonbit-version).
 
 ## Installation
 
-Add the high-level module to an application:
+Run this command in the application module containing `moon.mod`. From a
+workspace root, use `moon -C <member> add klaseca/skia` instead.
 
 ```sh
 moon add klaseca/skia
@@ -24,10 +25,50 @@ moon add klaseca/skia
 `klaseca/skia-sys` is pulled in transitively. Use it directly only when the
 high-level API does not expose the required Skia operation.
 
-The MoonBit package does not contain the native SkiaSharp library. Before
-running `moon check`, `moon test`, `moon build`, or `moon run`, set the absolute
-`SKIA_PATH` environment variable to a compatible native dependency root. The
-root must have this layout for the current system and architecture:
+### Build Skia from source
+
+Install Node.js and the prerequisites in the [build guide](docs/building-skia.md).
+Run the setup command once from
+the directory containing `moon.work` for a workspace or `moon.mod` for a standalone
+application.
+
+```sh
+moonx klaseca/skia-setup/cmd
+moon build
+moon test
+moon run .
+```
+
+Setup fetches the pinned mono/skia revision, runs GN and Ninja, and records
+the result under `_build/.artifacts/skia` for later Moon invocations. The
+Windows build includes Direct3D 12 support. Pass the same `--target-dir` to
+setup and Moon when using a custom build directory. Use `--offline` to reuse
+a completed installation matching the current recipe and toolchain settings.
+The project build hook and `--stage` require the exact pinned revision. Run setup again
+after updating the bindings.
+
+To package the application, run the setup command again with `--stage dist` to
+export the currently selected runtime library. Use the same `--target-dir` as
+the build.
+
+### Recover a damaged installation
+
+> **Warning:** `moon clean` removes the Skia installation and its cached build
+> under `_build/.artifacts/skia`. After cleaning, run `moonx klaseca/skia-setup/cmd`
+> to fetch and rebuild Skia. `--reinstall` requires the cached build.
+
+Use `moonx klaseca/skia-setup/cmd --reinstall` to restore files from the
+selected local build even if the current compiler settings have changed.
+This skips downloads and compilation. Use `--refresh` for a fresh checkout
+and full rebuild if the cache itself is damaged.
+After updating the bindings or setup package, run ordinary setup first.
+See the [setup options](modules/skia-setup/README.md) for details.
+
+### Use an existing build
+
+Set `SKIA_PATH` to the absolute path where you unpacked or installed a
+compatible binary build with matching headers. Its directory has the
+following layout.
 
 ```text
 <SKIA_PATH>/include/c/sk_types.h
@@ -35,18 +76,19 @@ root must have this layout for the current system and architecture:
 ```
 
 `<system>` is `windows`, `linux`, or `macos`; supported architecture names are
-`x64`, `arm64`, `x86`, and `arm` where supported by the host. For example, when
-using this repository's checkout:
+`x64`, `arm64`, `x86`, and `arm` where supported by the host.
 
 ```sh
 # Linux and macOS
-export SKIA_PATH=/absolute/path/to/skia-mbt/externals/skia
+export SKIA_PATH=/absolute/path/to/skia
+moon build
 ```
 
 ```powershell
 # Windows PowerShell
-$env:SKIA_PATH = "C:\absolute\path\to\skia-mbt\externals\skia"
+$env:SKIA_PATH = "C:\Libraries\skia"
 $env:PATH = "$env:SKIA_PATH\out\windows\x64\release;$env:PATH"
+moon build
 ```
 
 On Windows, `libSkiaSharp.dll` must also be discoverable through `PATH` when an
@@ -149,7 +191,7 @@ Windows, Linux, and macOS:
 
 ```sh
 git submodule update --init --recursive
-python scripts/build_skia.py
+python modules/skia-setup/build-support/build_skia.py
 ```
 
 The output already follows the `SKIA_PATH` layout described above. See
@@ -181,6 +223,10 @@ npm run bindgen
 The adapter reads `bindgen/skia_sys.config.ts` and writes generated MoonBit and
 C files into `modules/skia-sys/src`. Generated files have `_gen.mbt` or
 `_stub_gen.c` suffixes and must not be edited manually.
+
+To update the pinned Skia revision, update the `externals/skia` submodule and
+run `npm run bindgen`. It records the checked-out revision in
+`modules/skia-setup/revision_gen.mbt` and `modules/skia-sys/src/skia_revision_gen.json`.
 
 The following generated metadata is kept in version control:
 

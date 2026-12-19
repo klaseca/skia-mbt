@@ -5,23 +5,30 @@ SkiaSharp native library.
 
 ## Native dependency
 
-The package requires compatible mono/skia C headers and a `libSkiaSharp`
-library. Native artifacts are not included in the MoonBit package. The
-repository release matching this package pins compatible sources and provides
-the cross-platform build command in the
-[building guide](https://github.com/klaseca/skia-mbt/blob/master/docs/building-skia.md).
+Install Node.js and the prerequisites in the
+[building guide](https://github.com/klaseca/skia-mbt/blob/main/docs/building-skia.md).
+Add the dependency from the application module containing `moon.mod`.
+From a workspace root, use `moon -C <member> add klaseca/skia` instead.
 
-Set the absolute `SKIA_PATH` environment variable to the dependency root. It
-must contain `include/c`, and the matching library must be under
-`out/<system>/<architecture>/release`.
+```sh
+moon add klaseca/skia
+```
 
-The native prebuild hook requires Node.js. It validates both
-`<SKIA_PATH>/include/c/sk_types.h` and the platform-specific library before
-compilation starts.
+Run setup from the workspace root containing `moon.work` or from the
+standalone application root containing `moon.mod`.
 
-On Windows, the matching `libSkiaSharp.dll` must also be on `PATH` when running
-the executable. Linux and macOS builds use a runtime search path emitted by the
-native build hook.
+```sh
+moonx klaseca/skia-setup/cmd
+```
+
+The build hook finds the pinned SkiaSharp installation under
+`_build/.artifacts/skia`. On Windows the application loads the project DLL
+without changes to `PATH`. To distribute it, run the setup command again with
+`--stage dist` and place the executable in `dist`.
+
+An explicit `SKIA_PATH` overrides the project installation. See the
+[installation guide](https://github.com/klaseca/skia-mbt#installation)
+for the expected directory layout and runtime configuration.
 
 ## Usage
 

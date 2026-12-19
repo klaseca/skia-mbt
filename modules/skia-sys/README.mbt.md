@@ -21,15 +21,15 @@ color-space reference; an `Imageinfo` value only borrows the pointer it contains
 
 ## Native dependency
 
-The module requires compatible mono/skia C headers and a `libSkiaSharp`
-library. Native artifacts are not included in the MoonBit package. Set the
-absolute `SKIA_PATH` environment variable to their common root. The prebuild
-hook expects `<SKIA_PATH>/include/c/sk_types.h` and the platform-specific
-library under `<SKIA_PATH>/out/<system>/<architecture>/release`.
+Follow the [installation instructions](https://github.com/klaseca/skia-mbt#installation)
+to build Skia once for the application. To use an existing installation, set
+`SKIA_PATH` to the absolute directory containing `include/c/sk_types.h` and the `libSkiaSharp` library
+under `out/<system>/<architecture>/release`. That path takes precedence
+over the project install.
 
 The repository release matching this package pins the compatible checkout and
 documents how to build it in the
-[building guide](https://github.com/klaseca/skia-mbt/blob/master/docs/building-skia.md).
+[building guide](https://github.com/klaseca/skia-mbt/blob/main/docs/building-skia.md).
 The native prebuild hook requires Node.js and reports the exact missing path
 before compilation starts.
 
@@ -38,9 +38,10 @@ including `MOON_HOST_OS` and `MOON_HOST_ARCH` supplied by MoonBit. These select
 the native library layout for the host, not a cross-compilation target. Compiler
 and linker configuration is emitted as JSON to standard output.
 
-On Windows, the matching `libSkiaSharp.dll` must be available through `PATH` at
-runtime. Linux and macOS builds use a runtime search path emitted by the native
-build hook.
+On Windows the application loads the project DLL automatically. For a manual
+`SKIA_PATH` installation, place the matching `libSkiaSharp.dll` beside the
+executable or add its directory to `PATH`. Linux and macOS builds use the
+runtime search path emitted by the native build hook.
 
 Files ending in `_gen.mbt` and `_stub_gen.c` are generated and must not be
 edited manually. Binding contributors should use the generator command from the

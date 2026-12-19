@@ -1,7 +1,8 @@
 # Building Skia
 
-Skia is compiled locally on every development machine. The repository does not
-publish or download prebuilt Skia binaries.
+For applications using the bindings, see the
+[one-command source build](../README.md#build-skia-from-source).
+The command below builds the pinned submodule for development in this repository.
 
 The build command supports native Windows, Linux, and macOS hosts. It detects
 the host architecture, synchronizes Skia's source dependencies, generates the
