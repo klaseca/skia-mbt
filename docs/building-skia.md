@@ -32,20 +32,20 @@ From the repository root:
 
 ```sh
 git submodule update --init --recursive
-python scripts/build_skia.py
+python modules/skia-setup/build-support/build_skia.py
 ```
 
 The build is incremental. To regenerate and compile without synchronizing
 Skia's source dependencies again:
 
 ```sh
-python scripts/build_skia.py --skip-deps
+python modules/skia-setup/build-support/build_skia.py --skip-deps
 ```
 
 On Windows, add `--d3d12` to enable Direct3D 12 alongside OpenGL:
 
 ```powershell
-python scripts/build_skia.py --skip-deps --d3d12
+python modules/skia-setup/build-support/build_skia.py --skip-deps --d3d12
 ```
 
 This build includes the C++ bridge that submits the Skia frame with its back
@@ -54,7 +54,7 @@ buffer in the state expected by DXGI presentation.
 To remove the current host's output directory before building:
 
 ```sh
-python scripts/build_skia.py --clean
+python modules/skia-setup/build-support/build_skia.py --clean
 ```
 
 The script has no dependency on the MoonBit project layout. When it is placed
@@ -118,3 +118,11 @@ Headers and the library are resolved from the same `SKIA_PATH` root so
 incompatible installations cannot be mixed accidentally. A separately prepared
 dependency can be used only if it reproduces the same `include/c` and
 `out/<system>/<architecture>/release` layout.
+
+## Updating the setup module
+
+Edit the Python and C++ sources in `modules/skia-setup/build-support/`.
+Moon embeds them automatically when building or packaging `skia-setup`.
+Commit changes to `build_script_gen.mbt` and `d3d12_source_gen.mbt` alongside
+the corresponding sources. Both the CLI and application scripts can run from
+the compiled WASM without the source checkout.

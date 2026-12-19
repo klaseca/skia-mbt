@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { generateFiles, syncGeneratedFiles } from 'moonbit-bindgen'
@@ -30,7 +31,7 @@ function writeIfChanged(path: string, content: string) {
   return true
 }
 
-const { api, config, outputDir } = loadBindingC({
+const { api, config, includeDir, outputDir, projectRoot } = loadBindingC({
   bindingName: 'skia',
   config: skiaSysConfig,
   source,
@@ -39,7 +40,15 @@ const { api, config, outputDir } = loadBindingC({
 })
 const binding = lowerBindings(api, config)
 const files = generateFiles(binding, createBindingEmitters())
+const revision = execFileSync('git', ['--git-dir=.git', 'rev-parse', '--verify', 'HEAD'], {
+  cwd: resolve(includeDir, '../..'),
+  encoding: 'utf8',
+}).trim()
+files.set('skia_revision_gen.json', `${JSON.stringify({ revision }, null, 2)}\n`)
 const result = syncGeneratedFiles({ outputDir, files })
+const setupRevisionPath = 'modules/skia-setup/revision_gen.mbt'
+const setupRevisionChanged = writeIfChanged(resolve(projectRoot, setupRevisionPath),
+  `// Generated from the Skia submodule by bindgen.\n\n///|\nconst SKIA_REVISION = ${JSON.stringify(revision)}\n`)
 const skippedPath = resolve(import.meta.dirname, 'skia.skipped.json')
 const skipped = `${JSON.stringify(
   {
@@ -53,5 +62,9 @@ const skipped = `${JSON.stringify(
 const skippedChanged = writeIfChanged(skippedPath, skipped)
 
 console.log(formatGenerationSummary(binding, files))
-const changed = [...result.changed, ...(skippedChanged ? ['skia.skipped.json'] : [])]
+const changed = [
+  ...result.changed,
+  ...(setupRevisionChanged ? [setupRevisionPath] : []),
+  ...(skippedChanged ? ['skia.skipped.json'] : []),
+]
 console.log(changed.length > 0 ? `updated: ${changed.join(', ')}` : 'generated files are unchanged')

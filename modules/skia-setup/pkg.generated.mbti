@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "klaseca/skia-setup"
+
+import {
+  "klaseca/artifacts",
+}
+
+// Values
+pub async fn export_selected_runtime(String, target_dir? : String) -> Unit
+
+pub async fn prepare(target_dir? : String, refresh? : Bool, offline? : Bool) -> @artifacts.Artifact
+
+pub async fn reinstall(target_dir? : String) -> @artifacts.Artifact
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

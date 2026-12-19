@@ -1,0 +1,30 @@
+import {
+  "klaseca/artifacts",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/path",
+}
+
+rule(
+  name: "embed-build-script",
+  command: ":embed -i $input -o $output --name build_script --text",
+)
+
+dev_build(
+  rule: "embed-build-script",
+  input: "build-support/build_skia.py",
+  output: "build_script_gen.mbt",
+)
+
+rule(
+  name: "embed-d3d12-source",
+  command: ":embed -i $input -o $output --name d3d12_source --text",
+)
+
+dev_build(
+  rule: "embed-d3d12-source",
+  input: "build-support/skia_d3d12.cpp",
+  output: "d3d12_source_gen.mbt",
+)

@@ -23,6 +23,7 @@
     "path_stub_gen.c",
     "pointer_gen.mbt",
     "pointer_stub_gen.c",
+    "skia_revision_gen.json",
     "surface_gen.mbt",
     "surface_stub_gen.c",
     "typeface_gen.mbt",

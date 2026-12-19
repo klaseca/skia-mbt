@@ -175,7 +175,7 @@ def windows_build_environment(target_cpu: str) -> dict[str, str]:
 
 
 def gn_string(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("$", "\\$")
     return f'"{escaped}"'
 
 

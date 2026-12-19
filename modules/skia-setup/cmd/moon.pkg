@@ -1,0 +1,7 @@
+import {
+  "klaseca/skia-setup" @setup,
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
