@@ -1,6 +1,6 @@
 name = "klaseca/skia-setup"
 
-version = "0.0.0"
+version = "0.1.0"
 
 repository = "https://github.com/klaseca/skia-mbt"
 
