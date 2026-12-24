@@ -6,8 +6,8 @@ pub(all) struct FontMetrics {
 }
 
 ///|
-pub struct Typeface {
-  priv raw : @sys.Typeface
+struct Typeface {
+  raw : @sys.Typeface
 }
 
 ///|
@@ -40,8 +40,8 @@ pub fn Typeface::dispose(self : Self) -> Unit {
 }
 
 ///|
-pub struct Font {
-  priv raw : @sys.Font
+struct Font {
+  raw : @sys.Font
 }
 
 ///|

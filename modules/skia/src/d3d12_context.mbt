@@ -1,7 +1,7 @@
 ///|
 /// Ganesh on a host-owned D3D12 device and graphics queue.
-pub struct D3d12Context {
-  priv mut raw : @sys.GrDirectContext?
+struct D3d12Context {
+  mut raw : @sys.GrDirectContext?
 }
 
 ///|

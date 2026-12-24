@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "klaseca/skia"
 
 import {
@@ -35,9 +35,7 @@ pub fn SkiaError::not_equal(Self, Self) -> Bool
 pub fn SkiaError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct Canvas {
-  // private fields
-}
+type Canvas
 pub fn Canvas::clear(Self, Color) -> Unit
 pub fn Canvas::clip_rect(Self, Rect, antialias? : Bool) -> Unit
 pub fn Canvas::draw_circle(Self, Float, Float, Float, Paint) -> Unit
@@ -60,9 +58,7 @@ pub struct Color {
 }
 pub fn Color::Color(a~ : Byte, r~ : Byte, g~ : Byte, b~ : Byte) -> Self
 
-pub struct D3d12Context {
-  // private fields
-}
+type D3d12Context
 pub fn D3d12Context::D3d12Context(adapter~ : @skia-sys.Pointer, device~ : @skia-sys.Pointer, queue~ : @skia-sys.Pointer) -> Self raise SkiaError
 pub fn D3d12Context::dispose(Self) -> Unit
 pub fn D3d12Context::flush_for_present(Self, Surface) -> Unit raise SkiaError
@@ -70,9 +66,7 @@ pub fn D3d12Context::render_target(Self, ImageInfo, samples? : Int32, origin? : 
 pub fn D3d12Context::surface(Self, @skia-sys.Pointer, width~ : Int32, height~ : Int32) -> Surface raise SkiaError
 pub fn D3d12Context::sync(Self) -> Unit raise SkiaError
 
-pub struct Font {
-  // private fields
-}
+type Font
 pub fn Font::Font(Typeface, size~ : Float) -> Self raise SkiaError
 pub fn Font::dispose(Self) -> Unit
 pub fn Font::measure_text(Self, Bytes) -> Float
@@ -85,9 +79,7 @@ pub(all) struct FontMetrics {
   leading : Float
 }
 
-pub struct GlContext {
-  // private fields
-}
+type GlContext
 pub fn GlContext::GlContext(loader? : (Bytes) -> FuncRef[() -> Unit]) -> Self raise SkiaError
 pub fn GlContext::abandon(Self) -> Unit
 pub fn GlContext::dispose(Self) -> Unit
@@ -95,9 +87,7 @@ pub fn GlContext::flush(Self) -> Unit raise SkiaError
 pub fn GlContext::render_target(Self, ImageInfo, samples? : Int32, origin? : Int32, budgeted? : Bool, mipmapped? : Bool, properties? : @skia-sys.Surfaceprops) -> Surface raise SkiaError
 pub fn GlContext::surface(Self, width~ : Int32, height~ : Int32, framebuffer? : UInt32, samples? : Int32, stencil_bits? : Int32) -> GlSurface raise SkiaError
 
-pub struct GlSurface {
-  // private fields
-}
+type GlSurface
 pub fn GlSurface::canvas(Self) -> Canvas
 pub fn GlSurface::dispose(Self) -> Unit
 pub fn GlSurface::make_surface(Self, width~ : Int32, height~ : Int32) -> Surface raise SkiaError
@@ -113,9 +103,7 @@ pub struct ImageInfo {
 }
 pub fn ImageInfo::ImageInfo(width~ : Int32, height~ : Int32, color_type? : Int32, alpha_type? : Int32, color_space? : @skia-sys.Colorspace) -> Self
 
-pub struct Paint {
-  // private fields
-}
+type Paint
 pub fn Paint::Paint() -> Self
 pub fn Paint::dispose(Self) -> Unit
 pub fn Paint::set_antialias(Self, Bool) -> Unit
@@ -128,9 +116,7 @@ pub(all) enum PaintStyle {
   Stroke
 }
 
-pub struct Path {
-  // private fields
-}
+type Path
 pub fn Path::Path() -> Self
 pub fn Path::dispose(Self) -> Unit
 pub fn Path::parse_svg(Self, Bytes) -> Unit raise SkiaError
@@ -153,9 +139,7 @@ pub struct Rect {
 }
 pub fn Rect::Rect(left~ : Float, top~ : Float, right~ : Float, bottom~ : Float) -> Self
 
-pub struct Surface {
-  // private fields
-}
+type Surface
 pub fn Surface::Surface(width~ : Int32, height~ : Int32) -> Self raise SkiaError
 pub fn Surface::canvas(Self) -> Canvas
 pub fn Surface::dispose(Self) -> Unit
@@ -170,9 +154,7 @@ pub fn Surface::row_bytes(Self) -> Int32
 pub fn Surface::width(Self) -> Int32
 pub fn Surface::write_png(Self, Bytes) -> Unit raise SkiaError
 
-pub struct Typeface {
-  // private fields
-}
+type Typeface
 pub fn Typeface::default() -> Self raise SkiaError
 pub fn Typeface::dispose(Self) -> Unit
 

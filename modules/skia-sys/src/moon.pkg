@@ -18,6 +18,8 @@ formatter(
   ],
 )
 
+pkgtype(kind: "library")
+
 options(
   supported_targets: "native",
   link: { "native": { "stub-cc-flags": "${build.SKIA_STUB_CC_FLAGS}" } },

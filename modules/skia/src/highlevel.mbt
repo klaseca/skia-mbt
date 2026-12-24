@@ -57,8 +57,8 @@ pub fn Rect::Rect(
 }
 
 ///|
-pub struct Canvas {
-  priv raw : @sys.Canvas
+struct Canvas {
+  raw : @sys.Canvas
 }
 
 ///|
@@ -111,8 +111,8 @@ pub fn Canvas::draw_path(self : Self, path : Path, paint : Paint) -> Unit {
 }
 
 ///|
-pub struct Path {
-  priv raw : @sys.Path
+struct Path {
+  raw : @sys.Path
 }
 
 ///|
@@ -141,8 +141,8 @@ pub fn Path::rewind(self : Self) -> Unit {
 }
 
 ///|
-pub struct Paint {
-  priv raw : @sys.Paint
+struct Paint {
+  raw : @sys.Paint
 }
 
 ///|

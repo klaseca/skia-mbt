@@ -25,10 +25,10 @@ pub fn PixelBuffer::PixelBuffer(
 }
 
 ///|
-pub struct Surface {
-  priv raw : @sys.Surface
-  priv info : ImageInfo
-  priv gpu : GpuSurfaceOptions?
+struct Surface {
+  raw : @sys.Surface
+  info : ImageInfo
+  gpu : GpuSurfaceOptions?
 }
 
 ///|

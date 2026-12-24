@@ -4,8 +4,8 @@ const GL_RGBA8 : UInt32 = 0x8058
 ///|
 /// A Ganesh context for the current native OpenGL context. All operations and
 /// disposal require that same OpenGL context to remain current on this thread.
-pub struct GlContext {
-  priv raw : Ref[@sys.GrDirectContext?]
+struct GlContext {
+  raw : Ref[@sys.GrDirectContext?]
 }
 
 ///|
@@ -119,12 +119,12 @@ pub fn GlContext::surface(
 
 ///|
 /// Keep the context and framebuffer descriptor alive until the surface is released.
-pub struct GlSurface {
-  priv raw : @sys.Surface
-  priv target : @sys.GrBackendrendertarget
-  priv context : GlContext
-  priv info : ImageInfo
-  priv samples : Int32
+struct GlSurface {
+  raw : @sys.Surface
+  target : @sys.GrBackendrendertarget
+  context : GlContext
+  info : ImageInfo
+  samples : Int32
 }
 
 ///|
